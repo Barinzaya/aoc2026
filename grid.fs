@@ -39,13 +39,22 @@
 
 		c-grid ugrid-len chars + ugrid-cap ugrid-len - fd read-line throw
 	while
+		dup
+	while
 		dup uw <> uw 0<> and throw
 		to uw
 		uw ugrid-len + to ugrid-len
 		uh 1+ to uh
-	repeat drop
+	repeat then
+	drop
 
-	c-grid ugrid-len resize throw uw uh
+	ugrid-len if
+		c-grid ugrid-len resize throw
+	else
+		c-grid free throw
+		0
+	then
+	uw uh
 ;
 
 : load-grid ( c-name uname-len -- c-grid uw uh )
